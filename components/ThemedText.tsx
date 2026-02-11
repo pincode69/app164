@@ -1,21 +1,18 @@
-import { StyleSheet, Text, type TextProps } from 'react-native';
-
 import { useThemeColor } from '@/hooks/useThemeColor';
+import { StyleSheet, Text, type TextProps } from 'react-native';
 
 export type ThemedTextProps = TextProps & {
   lightColor?: string;
-  darkColor?: string;
-  type?: 'default' | 'title' | 'defaultSemiBold' | 'subtitle' | 'link';
+  type?: 'default' | 'title' | 'defaultSemiBold' | 'btnText' | 'link';
 };
 
 export function ThemedText({
   style,
   lightColor,
-  darkColor,
   type = 'default',
   ...rest
 }: ThemedTextProps) {
-  const color = useThemeColor({ light: lightColor, dark: darkColor }, 'text');
+  const color = useThemeColor('text');
 
   return (
     <Text
@@ -24,7 +21,7 @@ export function ThemedText({
         type === 'default' ? styles.default : undefined,
         type === 'title' ? styles.title : undefined,
         type === 'defaultSemiBold' ? styles.defaultSemiBold : undefined,
-        type === 'subtitle' ? styles.subtitle : undefined,
+        type === 'btnText' ? styles.btnText : undefined,
         type === 'link' ? styles.link : undefined,
         style,
       ]}
@@ -35,22 +32,28 @@ export function ThemedText({
 
 const styles = StyleSheet.create({
   default: {
-    fontSize: 16,
-    lineHeight: 24,
+    fontSize: 14,
+    lineHeight: 14,
+    fontWeight: 400,
+    fontFamily: 'AfacadRegular'
   },
   defaultSemiBold: {
     fontSize: 16,
-    lineHeight: 24,
-    fontWeight: '600',
+    lineHeight: 18,
+    fontWeight: 600,
+    fontFamily: 'AfacadSemiBold'
   },
   title: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    lineHeight: 32,
+    fontSize: 24,
+    lineHeight: 26,
+    fontWeight: 500,
+    fontFamily: 'AfacadMedium'
   },
-  subtitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
+  btnText: {
+    fontSize: 16,
+    lineHeight: 21,
+    fontWeight: 600,
+    fontFamily: 'AfacadSemiBold'
   },
   link: {
     lineHeight: 30,
